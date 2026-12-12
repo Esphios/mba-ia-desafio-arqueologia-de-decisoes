@@ -1,6 +1,7 @@
 # ADR-013: Emitir evento interno ao alterar status
 
-Status: Accepted  
+Status: Accepted
+
 Data: 2022-10-04
 
 ## Contexto

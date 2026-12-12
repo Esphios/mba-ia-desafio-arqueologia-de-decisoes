@@ -1,6 +1,7 @@
 # ADR-003: Capturar erros com Sentry
 
-Status: Accepted  
+Status: Accepted
+
 Data: 2019-09-10
 
 ## Contexto

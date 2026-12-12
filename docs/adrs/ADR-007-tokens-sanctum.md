@@ -1,6 +1,7 @@
 # ADR-007: Autenticar pacientes com tokens Sanctum
 
-Status: Accepted  
+Status: Accepted
+
 Data: 2021-02-17
 
 ## Contexto

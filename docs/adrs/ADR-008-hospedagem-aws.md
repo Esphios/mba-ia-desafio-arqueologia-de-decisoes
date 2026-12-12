@@ -1,6 +1,7 @@
 # ADR-008: Migrar hospedagem da VPS para AWS
 
-Status: Accepted  
+Status: Accepted
+
 Data: 2021-06-07
 
 ## Contexto

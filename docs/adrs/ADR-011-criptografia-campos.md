@@ -1,6 +1,7 @@
 # ADR-011: Criptografar campos sensíveis e pesquisar CPF por HMAC
 
-Status: Accepted  
+Status: Accepted
+
 Data: 2022-05-04
 
 ## Contexto

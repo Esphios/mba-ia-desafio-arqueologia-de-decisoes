@@ -1,6 +1,7 @@
 # ADR-010: Compartilhar sessões no Redis
 
-Status: Accepted  
+Status: Accepted
+
 Data: 2021-08-10
 
 depends on: [ADR-004](ADR-004-fila-redis-lembretes.md)

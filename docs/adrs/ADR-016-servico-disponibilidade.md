@@ -1,6 +1,7 @@
 # ADR-016: Compartilhar cálculo de disponibilidade no monólito
 
-Status: Accepted  
+Status: Accepted
+
 Data: 2025-01-21
 
 relates to: [ADR-006](ADR-006-api-rest-versionada.md)

@@ -1,6 +1,7 @@
 # ADR-014: Rejeitar buscador dedicado após PoC
 
-Status: Rejected  
+Status: Rejected
+
 Data: 2023-06-06
 
 ## Contexto

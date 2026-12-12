@@ -1,6 +1,7 @@
 # ADR-015: Priorizar WhatsApp direto com fallback SMS
 
-Status: Accepted  
+Status: Accepted
+
 Data: 2023-09-12
 
 amends: [ADR-005](ADR-005-interface-canais-lembrete.md)

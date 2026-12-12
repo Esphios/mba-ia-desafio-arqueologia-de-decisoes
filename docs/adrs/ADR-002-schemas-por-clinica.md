@@ -1,6 +1,7 @@
 # ADR-002: Isolar clínicas por schemas PostgreSQL
 
-Status: Superseded  
+Status: Superseded
+
 Data: 2019-04-02
 
 superseded by: [ADR-012](ADR-012-schema-unico-tenant-id.md)

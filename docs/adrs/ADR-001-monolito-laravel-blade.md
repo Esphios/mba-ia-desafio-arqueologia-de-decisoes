@@ -1,6 +1,7 @@
 # ADR-001: Monólito Laravel com painel Blade
 
-Status: Accepted  
+Status: Accepted
+
 Data: 2019-04-02
 
 ## Contexto

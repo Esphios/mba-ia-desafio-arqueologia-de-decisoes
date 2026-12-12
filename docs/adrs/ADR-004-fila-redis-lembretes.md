@@ -1,6 +1,7 @@
 # ADR-004: Enviar lembretes por fila Redis e worker
 
-Status: Accepted  
+Status: Accepted
+
 Data: 2020-02-12
 
 ## Contexto

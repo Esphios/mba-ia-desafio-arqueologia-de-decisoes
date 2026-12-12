@@ -1,6 +1,7 @@
 # ADR-012: Unificar clínicas em schema com tenant_id
 
-Status: Accepted  
+Status: Accepted
+
 Data: 2022-05-20
 
 supersedes: [ADR-002](ADR-002-schemas-por-clinica.md)

@@ -1,6 +1,7 @@
 # ADR-006: Expor API REST versionada na URL
 
-Status: Accepted  
+Status: Accepted
+
 Data: 2021-02-17
 
 ## Contexto
