@@ -1,0 +1,19 @@
+@startuml horalis-c1
+!include <C4/C4_Context>
+title Horalis C1 - arquitetura atual; integracoes reais dependem de configuracao
+Person(equipe, "Recepcao e profissionais", "Operam o painel da clinica")
+Person(paciente, "Paciente", "Usa app externo e recebe lembretes")
+System_Ext(mobile, "App do paciente", "Cliente externo; implementacao ausente")
+System(horalis, "Horalis", "Agenda multi-tenant, painel, API e lembretes")
+System_Ext(meta, "Meta WhatsApp Cloud", "Canal com opt-in")
+System_Ext(twilio, "Twilio SMS", "Fallback")
+System_Ext(sentry, "Sentry", "Captura de erros se DSN configurado")
+Rel(equipe, horalis, "Opera painel e baixa anexos", "HTTP/HTTPS")
+Rel(paciente, mobile, "Consulta e marca")
+Rel(mobile, horalis, "Consome API v1", "HTTPS/JSON Bearer")
+Rel(horalis, meta, "Solicita lembrete", "HTTPS")
+Rel(horalis, twilio, "Solicita SMS", "HTTPS")
+Rel(meta, paciente, "Entrega WhatsApp")
+Rel(twilio, paciente, "Entrega SMS")
+Rel(horalis, sentry, "Reporta excecoes", "HTTPS")
+@enduml

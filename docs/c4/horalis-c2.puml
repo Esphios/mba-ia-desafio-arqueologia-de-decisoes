@@ -1,0 +1,38 @@
+@startuml horalis-c2
+!include <C4/C4_Container>
+title Horalis C2 - todos os sete servicos do compose; S3Mock e realizacao local
+Person(equipe, "Equipe da clinica", "Navegador")
+Person(paciente, "Paciente")
+System_Ext(mobile, "App do paciente", "Cliente externo da API")
+System_Ext(meta, "Meta WhatsApp Cloud", "Driver real opcional")
+System_Ext(twilio, "Twilio SMS", "Driver real opcional")
+System_Ext(sentry, "Sentry", "Se configurado")
+System_Boundary(h, "Horalis") {
+ Container(nginx, "nginx", "Nginx 1.27.5", "Publicos e proxy PHP; local :8080")
+ Container(app, "app", "PHP 8.2 FPM / Laravel 10", "Blade e API REST /api/v1")
+ Container(worker, "worker", "PHP CLI / Laravel queue:work", "Filas notificacoes e default")
+ Container(scheduler, "scheduler", "PHP CLI / Laravel schedule:work", "Enfileira lembretes a cada dez minutos")
+ ContainerDb(postgres, "postgres", "PostgreSQL 16.15", "Dados compartilhados com tenant_id e tokens")
+ ContainerDb(redis, "redis", "Redis 7.2.16", "Fila, cache e sessoes")
+ ContainerDb(s3, "s3", "Adobe S3Mock 4.7.0 local / API S3", "Anexos; S3 no relato de producao")
+}
+Rel(equipe, nginx, "Acessa painel", "HTTP local / HTTPS no acesso de producao")
+Rel(paciente, mobile, "Opera cliente", "Interface nativa; detalhes indisponiveis")
+Rel(mobile, nginx, "Consome /api/v1", "HTTP(S), JSON e Bearer")
+Rel(nginx, app, "Executa PHP", "FastCGI TCP :9000")
+Rel(app, postgres, "Le e grava dados/tokens", "SQL PostgreSQL TCP :5432")
+Rel(app, redis, "Sessoes e cache", "RESP TCP :6379 / Predis")
+Rel(app, s3, "Grava objetos e assina URL", "HTTP(S) / API S3")
+Rel(equipe, s3, "Baixa objeto por URL temporaria", "HTTP(S) GET assinado; local :9090")
+Rel(scheduler, postgres, "Seleciona consultas por clinica", "SQL PostgreSQL TCP :5432")
+Rel(scheduler, redis, "Cache de despacho e publica jobs", "RESP TCP :6379 / Predis")
+Rel(worker, redis, "Consome jobs", "RESP TCP :6379 / Predis")
+Rel(worker, postgres, "Consulta e marca lembretes / falhas", "SQL PostgreSQL TCP :5432")
+Rel(worker, meta, "Tenta WhatsApp se opt-in", "HTTPS JSON")
+Rel(worker, twilio, "Tenta SMS fallback", "HTTPS form / Basic Auth")
+Rel(app, sentry, "Excecoes se configurado", "HTTPS Sentry SDK")
+Rel(worker, sentry, "Excecoes se configurado", "HTTPS Sentry SDK")
+Rel(scheduler, sentry, "Excecoes se configurado", "HTTPS Sentry SDK")
+Rel(meta, paciente, "Entrega mensagem", "WhatsApp via provedor")
+Rel(twilio, paciente, "Entrega mensagem", "SMS via operadora")
+@enduml
