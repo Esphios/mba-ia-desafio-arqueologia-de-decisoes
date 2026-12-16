@@ -64,6 +64,6 @@ A regra dos 3 Es exige decisão estrutural, evidente e estável. Ser observável
 
 ## Limites de cobertura
 
-São 13 decisões reconstruídas a partir das fontes disponíveis, incluindo rejeição após experimento. A migração AWS e a escolha de provedores de SMS/WhatsApp, entre outras, conservam lacunas de motivação explícitas (Needs Input nas ADRs).
+São 13 decisões reconstruídas a partir das fontes disponíveis, incluindo uma rejeição após experimento. A ADR-012 permanece pelos 3 Es, e não pelo status Rejected: estrutural (adotar ou não um serviço de índice externo altera a topologia e a operação), evidente (decisão explícita de 06/06/2023, com motivo, alternativa e responsável, em `contexto/slack/geral.md`) e estável (a busca segue em SQL no HEAD, sem vestígio do buscador). O experimento em si, de duas semanas e declarado como teste, não é a decisão registrada. A migração AWS e a escolha de provedores de SMS/WhatsApp, entre outras, conservam lacunas de motivação explícitas (Needs Input nas ADRs).
 
 [Arquitetura atual](../HLD.md) · [Processo](../../README.md)

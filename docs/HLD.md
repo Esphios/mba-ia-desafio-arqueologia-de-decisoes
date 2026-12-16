@@ -51,7 +51,7 @@ Integrações de saída: API HTTPS Meta/WhatsApp Cloud, API HTTPS Twilio/SMS, S3
 
 ## Escalabilidade
 
-[Anexos S3](adrs/ADR-008-anexos-s3.md) e [sessões Redis](adrs/ADR-009-sessoes-redis.md) retiram esses estados do filesystem das instâncias; o rastro de 18/08/2021 confirma teste entre duas instâncias. Worker pode consumir fila separadamente do HTTP. O código não prova autoscaling, número atual de réplicas ou SLO. Migrations de schema único deixam de multiplicar trabalho por clínica; não eliminam locks/custo de índices em tabelas grandes. O histórico relata 900 clínicas em fevereiro de 2025, sem medição de capacidade. O [experimento de busca rejeitado](adrs/ADR-012-rejeicao-meilisearch.md) não deve aparecer como dependência atual.
+[Anexos S3](adrs/ADR-008-anexos-s3.md) e [sessões Redis](adrs/ADR-009-sessoes-redis.md) retiram esses estados do filesystem das instâncias; o rastro de 18/08/2021 confirma teste entre duas instâncias. Worker pode consumir fila separadamente do HTTP. O código não prova autoscaling, número atual de réplicas ou SLO. Migrations de schema único deixam de multiplicar trabalho por clínica; não eliminam locks/custo de índices em tabelas grandes. O histórico relata 900 clínicas em fevereiro de 2025, sem medição de capacidade. A busca de pacientes permanece em SQL no Postgres; o [experimento com buscador dedicado, rejeitado em 2023](adrs/ADR-012-rejeicao-meilisearch.md), não é dependência atual.
 
 ## Segurança
 
