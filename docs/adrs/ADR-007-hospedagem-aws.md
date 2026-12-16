@@ -1,4 +1,4 @@
-# ADR-008: Migrar hospedagem da VPS para AWS
+# ADR-007: Migrar hospedagem da VPS para AWS
 
 Status: Accepted
 
@@ -22,7 +22,7 @@ Needs Input: não atribuir alta disponibilidade, redução de custo ou capacidad
 
 ## Consequências negativas
 
-Needs Input: custo e tradeoffs originais não estão nas fontes. O postmortem demonstra que essa infraestrutura não impediu indisponibilidade por migração.
+Needs Input: custo e tradeoffs originais não estão nas fontes.
 
 ## Evidências
 

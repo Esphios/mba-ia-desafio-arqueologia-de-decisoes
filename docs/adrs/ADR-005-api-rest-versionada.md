@@ -1,8 +1,10 @@
-# ADR-006: Expor API REST versionada na URL
+# ADR-005: Expor API REST versionada na URL
 
 Status: Accepted
 
 Data: 2021-02-17
+
+relates to: [ADR-006](ADR-006-tokens-sanctum.md)
 
 ## Contexto
 
@@ -10,7 +12,7 @@ O app de loja precisava de horários, marcação, consulta e cancelamento. Não 
 
 ## Opções consideradas
 
-REST em /api/v1; versão no header. O plano GraphQL em docs/ARQUITETURA.md era próximo passo, sem registro de adoção. Needs Input: não há comparação explícita REST versus GraphQL.
+REST em /api/v1; versão no header. O plano GraphQL em docs/ARQUITETURA.md era próximo passo, sem registro de adoção. Divergência: ARQUITETURA.md (2019) prevê GraphQL; adotou-se o rastro de #arquitetura de 17/02/2021 e o código (`/api/v1` REST), por serem posteriores e implementados. Needs Input: não há comparação explícita REST versus GraphQL.
 
 ## Decisão
 
@@ -26,7 +28,7 @@ O compromisso de compatibilidade pode exigir manutenção simultânea de versõe
 
 ## Evidências
 
-Commit: `c1f87bc663c37552fe840188153a5a9cd3dc9d40` ([alteração](https://github.com/devfullcycle/mba-ia-desafio-arqueologia-de-decisoes/commit/c1f87bc663c37552fe840188153a5a9cd3dc9d40)).
+Commits: `c1f87bc663c37552fe840188153a5a9cd3dc9d40` ([alteração](https://github.com/devfullcycle/mba-ia-desafio-arqueologia-de-decisoes/commit/c1f87bc663c37552fe840188153a5a9cd3dc9d40), 2021-03-09, horários livres) e `e75f6080ff8b83a1ecdb9754a02260f4eaa3c467` ([alteração](https://github.com/devfullcycle/mba-ia-desafio-arqueologia-de-decisoes/commit/e75f6080ff8b83a1ecdb9754a02260f4eaa3c467), 2021-03-04, login do paciente por token, que introduz o grupo `v1` em routes/api.php).
 
 - `contexto/slack/arquitetura.md` — [fonte](../../contexto/slack/arquitetura.md).
 - `routes/api.php` — [fonte](../../routes/api.php).

@@ -1,10 +1,10 @@
-# ADR-009: Guardar anexos em S3 com URL temporária
+# ADR-008: Guardar anexos em S3 com URL temporária
 
 Status: Accepted
 
 Data: 2021-08-10
 
-relates to: [ADR-008](ADR-008-hospedagem-aws.md)
+relates to: [ADR-007](ADR-007-hospedagem-aws.md)
 
 ## Contexto
 

@@ -1,4 +1,4 @@
-# ADR-004: Enviar lembretes por fila Redis e worker
+# ADR-003: Enviar lembretes por fila Redis e worker
 
 Status: Accepted
 
@@ -6,7 +6,7 @@ Data: 2020-02-12
 
 ## Contexto
 
-Em 11/02 o comando síncrono levava 14 minutos para uma frequência de dez, sobrepondo execuções e duplicando mensagens. O canal registra o fechamento em 12/02 e a entrada em produção em 17/02.
+Em 2020-02-10 (18h) o comando síncrono levou 14 minutos para uma frequência de dez, sobrepondo execuções e duplicando mensagens; a lentidão foi relatada em 2020-02-11. O canal registra o fechamento em 12/02 e a entrada em produção em 17/02.
 
 ## Opções consideradas
 

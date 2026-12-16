@@ -4,7 +4,7 @@ Status: Superseded
 
 Data: 2019-04-02
 
-superseded by: [ADR-012](ADR-012-schema-unico-tenant-id.md)
+superseded by: [ADR-011](ADR-011-schema-unico-tenant-id.md)
 
 ## Contexto
 
@@ -12,7 +12,7 @@ A ata registra orientação jurídica para reduzir exposição entre clínicas e
 
 ## Opções consideradas
 
-Schema por clínica; tabelas únicas com clinica_id. A ata descarta a segunda por depender de filtros em cada consulta.
+Schema por clínica; tabelas únicas com clinica_id. Needs Input: a escolha do PostgreSQL como banco consta apenas como "Banco: Postgres (o Rafael já deixou configurado)" na ata de kickoff (linha 47), sem alternativas ou motivo. A ata descarta a segunda por depender de filtros em cada consulta.
 
 ## Decisão
 
@@ -24,7 +24,7 @@ Segundo a ata, uma consulta sem filtro de clínica não atravessa schemas na con
 
 ## Consequências negativas
 
-O postmortem documenta crescimento do tempo de migração e estado misto: 380 schemas demoraram cerca de 5h30 em abril de 2022. A substituição é registrada na ADR-012.
+O postmortem documenta crescimento do tempo de migração e estado misto: 380 schemas demoraram cerca de 5h30 em abril de 2022. A substituição é registrada na ADR-011.
 
 ## Evidências
 

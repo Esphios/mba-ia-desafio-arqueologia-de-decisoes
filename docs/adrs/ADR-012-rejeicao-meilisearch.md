@@ -1,4 +1,4 @@
-# ADR-014: Rejeitar buscador dedicado após PoC
+# ADR-012: Rejeitar buscador dedicado após PoC
 
 Status: Rejected
 

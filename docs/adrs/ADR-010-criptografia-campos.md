@@ -1,4 +1,4 @@
-# ADR-011: Criptografar campos sensíveis e pesquisar CPF por HMAC
+# ADR-010: Criptografar campos sensíveis e pesquisar CPF por HMAC
 
 Status: Accepted
 
@@ -6,7 +6,7 @@ Data: 2022-05-04
 
 ## Contexto
 
-A DPO condicionou a base única à criptografia de CPF e notas clínicas. Rafael aceita em 04/05. O commit de 10/05 implementa os casts; o HMAC entra em 12/05 e a conversão em 17/05.
+A DPO condicionou a base única à criptografia de CPF e notas clínicas. Rafael aceita em 04/05. O commit de 10/05 implementa os casts; o HMAC entra em 12/05 e o comando de conversão dos dados existentes (`1896d92`) em 17/05; a execução da conversão em produção não consta nas fontes (Needs Input).
 
 ## Opções consideradas
 
