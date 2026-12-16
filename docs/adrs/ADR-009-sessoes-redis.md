@@ -1,12 +1,14 @@
-# ADR-010: Compartilhar sessões no Redis
+# ADR-009: Compartilhar sessões no Redis
 
 Status: Accepted
 
 Data: 2021-08-10
 
-depends on: [ADR-004](ADR-004-fila-redis-lembretes.md)
+depends on: [ADR-007](ADR-007-hospedagem-aws.md)
 
-relates to: [ADR-009](ADR-009-anexos-s3.md)
+relates to: [ADR-003](ADR-003-fila-redis-lembretes.md)
+
+relates to: [ADR-008](ADR-008-anexos-s3.md)
 
 ## Contexto
 
@@ -14,7 +16,7 @@ Na segunda instância usuários eram deslogados porque a sessão estava em arqui
 
 ## Opções consideradas
 
-Sessão em arquivo era a opção anterior; Redis/ElastiCache já existente foi escolhido. Needs Input: sticky sessions e sessões em banco não foram comparadas no material.
+Sessão em arquivo era a opção anterior; Redis/ElastiCache já existente (instalado na migração para AWS, ADR-007; "que a gente já tem no ElastiCache", `contexto/slack/arquitetura.md:122`) foi escolhido. Needs Input: sticky sessions e sessões em banco não foram comparadas no material.
 
 ## Decisão
 

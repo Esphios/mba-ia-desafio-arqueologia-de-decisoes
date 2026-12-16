@@ -1,4 +1,4 @@
-# ADR-008: Migrar hospedagem da VPS para AWS
+# ADR-007: Migrar hospedagem da VPS para AWS
 
 Status: Accepted
 

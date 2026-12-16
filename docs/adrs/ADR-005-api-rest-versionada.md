@@ -1,8 +1,10 @@
-# ADR-006: Expor API REST versionada na URL
+# ADR-005: Expor API REST versionada na URL
 
 Status: Accepted
 
 Data: 2021-02-17
+
+relates to: [ADR-006](ADR-006-tokens-sanctum.md)
 
 ## Contexto
 

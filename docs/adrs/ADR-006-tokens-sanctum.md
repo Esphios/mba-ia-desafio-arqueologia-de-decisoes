@@ -1,4 +1,4 @@
-# ADR-007: Autenticar pacientes com tokens Sanctum
+# ADR-006: Autenticar pacientes com tokens Sanctum
 
 Status: Accepted
 

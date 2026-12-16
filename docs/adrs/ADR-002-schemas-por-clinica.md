@@ -4,7 +4,7 @@ Status: Superseded
 
 Data: 2019-04-02
 
-superseded by: [ADR-012](ADR-012-schema-unico-tenant-id.md)
+superseded by: [ADR-011](ADR-011-schema-unico-tenant-id.md)
 
 ## Contexto
 
@@ -24,7 +24,7 @@ Segundo a ata, uma consulta sem filtro de clínica não atravessa schemas na con
 
 ## Consequências negativas
 
-O postmortem documenta crescimento do tempo de migração e estado misto: 380 schemas demoraram cerca de 5h30 em abril de 2022. A substituição é registrada na ADR-012.
+O postmortem documenta crescimento do tempo de migração e estado misto: 380 schemas demoraram cerca de 5h30 em abril de 2022. A substituição é registrada na ADR-011.
 
 ## Evidências
 

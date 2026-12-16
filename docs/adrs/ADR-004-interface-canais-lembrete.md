@@ -1,10 +1,10 @@
-# ADR-005: Desacoplar canais de lembrete por interface
+# ADR-004: Desacoplar canais de lembrete por interface
 
 Status: Accepted
 
 Data: 2020-03-10
 
-amended by: [ADR-015](ADR-015-whatsapp-fallback-sms.md)
+amended by: [ADR-013](ADR-013-whatsapp-fallback-sms.md)
 
 ## Contexto
 
