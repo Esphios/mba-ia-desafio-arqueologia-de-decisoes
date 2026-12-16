@@ -12,7 +12,7 @@ O app de loja precisava de horários, marcação, consulta e cancelamento. Não 
 
 ## Opções consideradas
 
-REST em /api/v1; versão no header. O plano GraphQL em docs/ARQUITETURA.md era próximo passo, sem registro de adoção. Divergência: ARQUITETURA.md (2019) prevê GraphQL; adotou-se o rastro de #arquitetura de 17/02/2021 e o código (`/api/v1` REST), por serem posteriores e implementados. Needs Input: não há comparação explícita REST versus GraphQL.
+REST com a versão na URL (`/api/v1`); versão no header foi sugerida e descartada ("vai de URL. simples", `contexto/slack/arquitetura.md`, 17/02/2021 10:13–10:16). O plano GraphQL em docs/ARQUITETURA.md era próximo passo, sem registro de adoção. Divergência: ARQUITETURA.md (2019) prevê GraphQL; adotou-se o rastro de #arquitetura de 17/02/2021 e o código (`/api/v1` REST), por serem posteriores e implementados. Needs Input: não há comparação explícita REST versus GraphQL.
 
 ## Decisão
 

@@ -26,7 +26,7 @@ A demanda por tolerância a erro não foi comprovada como resolvida pelo retorno
 
 ## Evidências
 
-Commit: `c99efbbac1a1724a64b197d73d141070b8cf849b` ([alteração](https://github.com/devfullcycle/mba-ia-desafio-arqueologia-de-decisoes/commit/c99efbbac1a1724a64b197d73d141070b8cf849b)).
+Commit da reversão: `c99efbbac1a1724a64b197d73d141070b8cf849b` ([alteração](https://github.com/devfullcycle/mba-ia-desafio-arqueologia-de-decisoes/commit/c99efbbac1a1724a64b197d73d141070b8cf849b)). Commits do experimento revertidos: `a08461f`, `0494bd3`, `8629f57` (maio de 2023); demais reversões: `307e564`, `a9de541`.
 
 - `contexto/slack/geral.md` — [fonte](../../contexto/slack/geral.md).
 - `app/Http/Controllers/PacienteController.php` — [fonte](../../app/Http/Controllers/PacienteController.php).
