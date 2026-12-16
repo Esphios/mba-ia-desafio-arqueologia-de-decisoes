@@ -12,7 +12,7 @@ A ata registra orientação jurídica para reduzir exposição entre clínicas e
 
 ## Opções consideradas
 
-Schema por clínica; tabelas únicas com clinica_id. A ata descarta a segunda por depender de filtros em cada consulta.
+Schema por clínica; tabelas únicas com clinica_id. Needs Input: a escolha do PostgreSQL como banco consta apenas como "Banco: Postgres (o Rafael já deixou configurado)" na ata de kickoff (linha 47), sem alternativas ou motivo. A ata descarta a segunda por depender de filtros em cada consulta.
 
 ## Decisão
 

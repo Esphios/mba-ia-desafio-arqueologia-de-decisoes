@@ -16,7 +16,7 @@ Na segunda instância usuários eram deslogados porque a sessão estava em arqui
 
 ## Opções consideradas
 
-Sessão em arquivo era a opção anterior; Redis/ElastiCache já existente (instalado na migração para AWS, ADR-007; "que a gente já tem no ElastiCache", `contexto/slack/arquitetura.md:122`) foi escolhido. Needs Input: sticky sessions e sessões em banco não foram comparadas no material.
+Sessão em arquivo era a opção anterior; Redis/ElastiCache já existente (instalado na migração para AWS, ADR-007; "que a gente já tem no ElastiCache", linha 122 da exportação de #arquitetura) foi escolhido. Needs Input: sticky sessions e sessões em banco não foram comparadas no material.
 
 ## Decisão
 

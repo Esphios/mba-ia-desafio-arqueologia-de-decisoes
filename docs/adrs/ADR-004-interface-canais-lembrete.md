@@ -8,7 +8,7 @@ amended by: [ADR-013](ADR-013-whatsapp-fallback-sms.md)
 
 ## Contexto
 
-Clínicas relataram baixa leitura de e-mail. Em 10/03 Rafael recusou acoplar o job ao Twilio porque WhatsApp já era esperado para o futuro.
+Em 10/03/2020 Helena relatou que seis clínicas diziam que o paciente não lê e-mail, e que a Odonto Vila Mariana mediu faltas de 22% em fevereiro (`contexto/slack/arquitetura.md`, linhas 46-47). Em 10/03 Rafael recusou acoplar o job ao Twilio porque WhatsApp já era esperado para o futuro.
 
 ## Opções consideradas
 
@@ -16,7 +16,7 @@ Manter só e-mail com texto/horário melhor (Helena considerou insuficiente); ch
 
 ## Decisão
 
-Introduzir CanalLembrete entre job e provedores, inicialmente com SMS via Twilio e seleção global por configuração. O e-mail era implementação histórica e foi removido; a abstração permanece.
+Introduzir CanalLembrete entre job e provedores, inicialmente com SMS via Twilio e seleção global por configuração. Rafael justificou o Twilio por API simples e número brasileiro (linha 54). O canal de e-mail foi removido em 2023-12-05 pelo commit `5b4aca3d6165cd03e1c2420f945091cd2bd2686f` (remoção de app/Lembretes/Canais/EmailCanal.php); a abstração permanece. Needs Input: o motivo dessa remoção não consta nas fontes.
 
 ## Consequências positivas
 
@@ -24,7 +24,7 @@ Em 12/09/2023 o time relata incorporar WhatsApp e cadeia de fallback quase sem a
 
 ## Consequências negativas
 
-A escolha inicial era um canal para todos, sem configuração por clínica (limitação explícita da discussão). Needs Input: custo comparativo da abstração não foi medido nas fontes.
+A escolha inicial era um canal para todos, sem configuração por clínica (limitação explícita da discussão). Needs Input: custo comparativo da abstração não foi medido nas fontes, e não há comparação do Twilio com outros provedores de SMS além de a escolha registrar que Rafael "olhou o Twilio".
 
 ## Evidências
 

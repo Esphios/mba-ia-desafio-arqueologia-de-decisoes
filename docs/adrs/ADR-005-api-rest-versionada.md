@@ -28,7 +28,7 @@ O compromisso de compatibilidade pode exigir manutenção simultânea de versõe
 
 ## Evidências
 
-Commit: `c1f87bc663c37552fe840188153a5a9cd3dc9d40` ([alteração](https://github.com/devfullcycle/mba-ia-desafio-arqueologia-de-decisoes/commit/c1f87bc663c37552fe840188153a5a9cd3dc9d40)).
+Commits: `c1f87bc663c37552fe840188153a5a9cd3dc9d40` ([alteração](https://github.com/devfullcycle/mba-ia-desafio-arqueologia-de-decisoes/commit/c1f87bc663c37552fe840188153a5a9cd3dc9d40), 2021-03-09, horários livres) e `e75f6080ff8b83a1ecdb9754a02260f4eaa3c467` ([alteração](https://github.com/devfullcycle/mba-ia-desafio-arqueologia-de-decisoes/commit/e75f6080ff8b83a1ecdb9754a02260f4eaa3c467), 2021-03-04, login do paciente por token, que introduz o grupo `v1` em routes/api.php).
 
 - `contexto/slack/arquitetura.md` — [fonte](../../contexto/slack/arquitetura.md).
 - `routes/api.php` — [fonte](../../routes/api.php).
