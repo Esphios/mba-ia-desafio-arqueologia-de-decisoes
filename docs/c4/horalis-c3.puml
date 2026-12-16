@@ -1,11 +1,13 @@
 @startuml horalis-c3
 !include <C4/C4_Component>
-title Horalis C3 - componentes do app HTTP; mesmo codigo reutilizado pelos processos CLI
+title Horalis C3 - componentes do app HTTP; mesmo codigo reutilizado pelos processos CLI (scheduler e worker)
 Container(nginx, "nginx", "Nginx")
 ContainerDb(db, "postgres", "PostgreSQL")
 ContainerDb(redis, "redis", "Redis")
 ContainerDb(s3, "s3", "S3 API / S3Mock local")
 System_Ext(sentry, "Sentry", "Quando configurado")
+System_Ext(meta, "Meta WhatsApp Cloud", "Driver real opcional")
+System_Ext(twilio, "Twilio SMS", "Driver real opcional")
 Container_Boundary(app, "app - PHP FPM / Laravel 10") {
  Component(routes, "Rotas e autenticacao", "Laravel web / Sanctum", "Sessao ou Bearer; CSRF no painel")
  Component(tenant, "IdentificarTenant / TenantContext", "Middleware e singleton PHP", "Tenant do usuario autenticado")
@@ -16,6 +18,11 @@ Container_Boundary(app, "app - PHP FPM / Laravel 10") {
  Component(anexos, "ArmazenamentoAnexos", "Flysystem S3", "Upload e URL temporaria de dez minutos")
  Component(event, "AgendamentoStatusAlterado", "Evento Laravel interno", "Publicado ao alterar status")
  Component(listeners, "RegistrarMudancaDeStatus / AvisarListaEspera", "Listeners sincronos PHP", "Logs e marcacao avisado_em; sem envio externo")
+ Component(enfileirar, "EnfileirarLembretes", "Comando Artisan PHP", "Executado pelo scheduler a cada dez minutos; seleciona agendamentos e despacha jobs")
+ Component(job, "EnviarLembreteAgendamento", "Job Laravel PHP", "Executado pelo worker; recebe agendamentoId e envia pelo canal")
+ Component(fabrica, "FabricaDeCanais", "Classe PHP", "Monta o CanalLembrete a partir de config/lembretes.php")
+ Component(fallback, "CanalComFallback", "Classe PHP", "Tenta WhatsApp se elegivel e, se falhar, SMS")
+ Component(canais, "WhatsAppCloud / SmsTwilio", "Clientes HTTP PHP", "Timeout de dez segundos; driver log no setup local")
  Component(errors, "Handler e logging", "Laravel / Sentry SDK", "Excecoes e logs")
 }
 Rel(nginx, routes, "Encaminha", "FastCGI")
@@ -37,5 +44,14 @@ Rel(models, event, "Dispara apos mudanca de status", "dispatch PHP")
 Rel(event, listeners, "Invoca", "PHP sincrono")
 Rel(listeners, models, "Marca lista de espera", "Eloquent")
 Rel(listeners, errors, "Registra atividade", "Log PHP")
+Rel(enfileirar, models, "Seleciona agendados e confirmados", "Eloquent")
+Rel(enfileirar, redis, "Cache::add por agendamento e despacha job", "RESP")
+Rel(redis, job, "Entrega job da fila notificacoes", "RESP")
+Rel(job, models, "Busca agendamento e marca lembrete_enviado_em", "Eloquent")
+Rel(job, fabrica, "Obtem CanalLembrete (container de servicos)", "PHP")
+Rel(fabrica, fallback, "Cria cadeia de canais", "PHP")
+Rel(fallback, canais, "Tenta canais em ordem", "PHP")
+Rel(canais, meta, "Envia WhatsApp", "HTTPS JSON")
+Rel(canais, twilio, "Envia SMS", "HTTPS form / Basic Auth")
 Rel(errors, sentry, "Captura excecoes", "HTTPS")
 @enduml

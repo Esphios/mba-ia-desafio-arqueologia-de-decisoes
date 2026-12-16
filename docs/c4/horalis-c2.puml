@@ -16,7 +16,7 @@ System_Boundary(h, "Horalis") {
  ContainerDb(redis, "redis", "Redis 7.2.16", "Fila, cache e sessoes")
  ContainerDb(s3, "s3", "Adobe S3Mock 4.7.0 local / API S3", "Anexos; S3 no relato de producao")
 }
-Rel(equipe, nginx, "Acessa painel", "HTTP local / HTTPS no acesso de producao")
+Rel(equipe, nginx, "Acessa painel", "HTTP local :8080; acesso em producao e Needs Input")
 Rel(paciente, mobile, "Opera cliente", "Interface nativa; detalhes indisponiveis")
 Rel(mobile, nginx, "Consome /api/v1", "HTTP(S), JSON e Bearer")
 Rel(nginx, app, "Executa PHP", "FastCGI TCP :9000")
